@@ -62,6 +62,21 @@ jobs:
           root = ET.parse("/tmp/sitemap.xml").getroot()
           namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
           assert root.tag == f"{namespace}urlset"
-          assert root.find(f"{namespace}url/{namespace}loc").text == "https://mayabarta.pages.dev/"
+          locations = {
+              element.text
+              for element in root.findall(f"{namespace}url/{namespace}loc")
+          }
+          expected = {
+              "https://mayabarta.pages.dev/",
+              "https://mayabarta.pages.dev/birthday-gift/",
+              "https://mayabarta.pages.dev/anniversary-gift/",
+          }
+          assert locations == expected
           print("Public sitemap is valid XML with the expected URL.")
           PY
+          for page in birthday-gift anniversary-gift; do
+            curl --fail --silent --show-error --location \
+              --retry 5 --retry-all-errors --retry-delay 3 \
+              "https://mayabarta.pages.dev/$page/" \
+              --output /dev/null
+          done
