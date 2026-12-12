@@ -16,6 +16,31 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Create Pages project if missing
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 73fc0ef2f32a2119a3284877a0f15a36
+        run: |
+          status=$(curl -sS -o /tmp/pages-project.json -w '%{http_code}' \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/mayabarta")
+
+          if [ "$status" = "200" ]; then
+            echo "Cloudflare Pages project already exists."
+          elif [ "$status" = "404" ]; then
+            curl -fsS -X POST \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              -H "Content-Type: application/json" \
+              --data '{"name":"mayabarta","production_branch":"main"}' \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects" \
+              | jq -e '.success == true' >/dev/null
+            echo "Created Cloudflare Pages project."
+          else
+            cat /tmp/pages-project.json
+            echo "Could not check the Cloudflare Pages project (HTTP $status)." >&2
+            exit 1
+          fi
+
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:
