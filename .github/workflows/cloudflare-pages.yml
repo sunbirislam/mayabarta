@@ -47,3 +47,11 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 73fc0ef2f32a2119a3284877a0f15a36
           command: pages deploy . --project-name=mayabarta
+
+      - name: Verify public sitemap
+        run: |
+          curl --fail --silent --show-error --location \
+            --retry 5 --retry-all-errors --retry-delay 3 \
+            https://mayabarta.pages.dev/sitemap.xml \
+            --output /tmp/sitemap.xml
+          grep -Fq 'https://mayabarta.pages.dev/' /tmp/sitemap.xml
