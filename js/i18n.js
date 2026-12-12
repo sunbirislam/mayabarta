@@ -115,8 +115,8 @@ window.MAYABARTA_UI = {
 
   /* ---------- English (স্থির লেখা + কোড থেকে তৈরি লেখা) ---------- */
   en: {
-    "meta.title": "Mayabarta (মায়াবার্তা) — Letters, gifts and little arrangements of love",
-    "meta.desc": "Mayabarta — we deliver feelings, with care. Personal letters, handwritten letters, surprise gift boxes, memory boxes, proposal and anniversary packages. Order easily on WhatsApp.",
+    "meta.title": "Handwritten Letters & Gifts in Bangladesh | Mayabarta",
+    "meta.desc": "Order personalized handwritten letters, surprise gift boxes, memory boxes, and birthday, anniversary or proposal gifts in Bangladesh. Customize your order with Mayabarta on WhatsApp.",
     "skip": "Skip to main content",
     "nav.aria": "Main menu",
     "nav.home": "Home",
@@ -132,9 +132,9 @@ window.MAYABARTA_UI = {
     "logo.aria": "Mayabarta — home",
 
     "hero.eyebrow": "For the people you love <span class=\"en\">· with love, by letter</span>",
-    "hero.h1": "Some feelings are<br><em>more beautiful in a letter.</em>",
+    "hero.h1": "Handwritten letters<br><em>& thoughtful gifts.</em>",
     "hero.tagline": "We deliver feelings, with care.",
-    "hero.lead": "The words that are never spoken aloud — let them reach the people you love, through letters, gifts and small arrangements of love.",
+    "hero.lead": "Send a personal handwritten letter, surprise gift box or special-occasion gift to someone you love in Bangladesh. We customize letters and gifts to your wishes and send them by post.",
     "hero.cta1": "View our packages",
     "hero.cta2": "Order on WhatsApp",
     "hero.caption": "Unspoken words, delivered with care.",
@@ -147,6 +147,9 @@ window.MAYABARTA_UI = {
 
     "svc.title": "Our Services",
     "svc.lead": "From letters to memory boxes — a few arrangements, made with care for your feelings.",
+    "seo.title": "Handwritten Letters and Custom Gifts in Bangladesh",
+    "seo.p1": "Mayabarta arranges personal letter writing, handwritten letters and customized gifts for loved ones. Choose a letter package, surprise gift box, memory box or special-occasion gift for birthdays, anniversaries, proposals or sharing your feelings.",
+    "seo.p2": "Whether you are in Bangladesh or abroad, you can share your order details on WhatsApp. Postage and estimated delivery timing are confirmed based on the recipient's address before the order is finalized.",
     "pkg.title": "Our Packages",
     "pkg.lead": "Choose the package that matches your feeling.",
     "how.title": "How to Order",
