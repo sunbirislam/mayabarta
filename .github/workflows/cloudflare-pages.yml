@@ -52,6 +52,16 @@ jobs:
         run: |
           curl --fail --silent --show-error --location \
             --retry 5 --retry-all-errors --retry-delay 3 \
+            --dump-header /tmp/sitemap-headers.txt \
             https://mayabarta.pages.dev/sitemap.xml \
             --output /tmp/sitemap.xml
-          grep -Fq 'https://mayabarta.pages.dev/' /tmp/sitemap.xml
+          cat /tmp/sitemap-headers.txt
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          root = ET.parse("/tmp/sitemap.xml").getroot()
+          namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          assert root.tag == f"{namespace}urlset"
+          assert root.find(f"{namespace}url/{namespace}loc").text == "https://mayabarta.pages.dev/"
+          print("Public sitemap is valid XML with the expected URL.")
+          PY
