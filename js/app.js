@@ -767,25 +767,6 @@
     }).join("");
   }
 
-  /* ---------- SEO: প্যাকেজ তালিকা (JSON-LD) ---------- */
-  function injectSchema() {
-    var data = {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": isEn() ? "Mayabarta packages" : "মায়াবার্তা প্যাকেজসমূহ",
-      "itemListElement": D.packages.map(function (p, i) {
-        return {
-          "@type": "ListItem", "position": i + 1,
-          "item": { "@type": "Product", "name": L(p, "name"), "description": L(p, "tagline"),
-            "offers": p.price == null ? undefined : { "@type": "Offer", "priceCurrency": "BDT", "price": String(p.price) } }
-        };
-      })
-    };
-    var s = $("#ldPackages");
-    if (!s) { s = document.createElement("script"); s.type = "application/ld+json"; s.id = "ldPackages"; document.head.appendChild(s); }
-    s.textContent = JSON.stringify(data);
-  }
-
   /* =========================================================
      নেভিগেশন, স্ক্রল-রিভিল
      ========================================================= */
@@ -849,7 +830,6 @@
     renderReviews();
     renderFaq();
     renderSocial();
-    injectSchema();
     syncSelection();
   }
 
