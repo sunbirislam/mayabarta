@@ -176,6 +176,7 @@ window.MAYABARTA_UI = {
     "contact.title": "Contact",
     "contact.lead": "Tell us what is on your heart. For any question about packages or customization, write to us on WhatsApp.",
     "contact.brand": "Brand",
+    "contact.email": "Email",
     "contact.brandVal": "Mayabarta (মায়াবার্তা)",
     "contact.cta": "Message us on WhatsApp",
     "foot.quick": "Quick links",
@@ -190,8 +191,8 @@ window.MAYABARTA_UI = {
     "bar.order": "Order now",
     "bar.clear": "Clear selection",
     "wa.float": "Message us on WhatsApp",
-    "noscript.svc": "Please turn on JavaScript to see our services, or message us directly on <a href=\"https://wa.me/8801309248078\">WhatsApp</a>.",
-    "noscript.pkg": "Please turn on JavaScript to see our packages, or message us directly on <a href=\"https://wa.me/8801309248078\">WhatsApp</a>.",
+    "noscript.svc": "Please turn on JavaScript to see our services, or message us directly on <a href=\"https://wa.me/8801839518913\">WhatsApp</a>.",
+    "noscript.pkg": "Please turn on JavaScript to see our packages, or message us directly on <a href=\"https://wa.me/8801839518913\">WhatsApp</a>.",
 
     "common.close": "Close",
     "pkg.num": "Package {n}",

@@ -123,6 +123,11 @@
     $$("[data-wa]").forEach(function (a) { if (!a.dataset.keep) a.href = waLink(); });
     $$("[data-wa-number]").forEach(function (a) { a.href = waLink(); a.textContent = C.displayNumber; });
     $$("[data-wa-number-text]").forEach(function (s) { s.textContent = C.displayNumber; });
+    var mail = (C.social && C.social.email) || "";
+    if (mail) {
+      $$("[data-email-link]").forEach(function (a) { a.href = "mailto:" + mail; });
+      $$("[data-email-text]").forEach(function (s) { s.textContent = mail; });
+    }
     $("#packageNote").innerHTML = esc(L(C, "priceNote")) + " " + esc(L(C, "imageNote"));
   }
 

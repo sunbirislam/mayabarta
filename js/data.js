@@ -20,9 +20,9 @@ window.MAYABARTA = {
     brandNameEn: "Mayabarta",
 
     // WhatsApp নম্বর (দেশের কোডসহ, + বা 0 ছাড়া)
-    whatsappNumber: "8801309248078",
+    whatsappNumber: "8801839518913",
     // ওয়েবসাইটে যেভাবে নম্বর দেখাবে
-    displayNumber: "01309248078",
+    displayNumber: "01839518913",
 
     // সাইট প্রথমে খুললে কোন ভাষায় দেখাবে: "bn" (বাংলা) বা "en" (English)
     defaultLang: "bn",
@@ -44,7 +44,7 @@ window.MAYABARTA = {
     social: {
       facebook: "https://www.facebook.com/share/1AJdU2zHSd/",
       instagram: "",  // যেমন: "https://instagram.com/আপনার-আইডি"
-      email: ""       // যেমন: "hello@example.com"
+      email: "hello.mayabarta@gmail.com"
     },
 
     // মূল্য ও ডেলিভারি সম্পর্কিত নোট (প্যাকেজ ও অর্ডার ফর্মে দেখায়)
